@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 23-11-2026 a las 20:16:22
+-- Tiempo de generación: 18-12-2026 a las 00:37:40
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -41,8 +41,9 @@ CREATE TABLE `boletas` (
 --
 
 INSERT INTO `boletas` (`id`, `usuario_id`, `fecha`, `total`, `estado`, `direccion`) VALUES
-(1, 3, '2026-11-12 23:00:45', 129990, 'PENDIENTE', 'horcone'),
-(2, 3, '2026-11-15 22:46:00', 89990, 'CANCELADO', 'jpfodasda');
+(1, 3, '2026-11-12 23:00:45', 129990, 'ENTREGADO', 'horcone'),
+(2, 3, '2026-11-15 22:46:00', 89990, 'CANCELADO', 'jpfodasda'),
+(3, 3, '2026-12-15 23:09:51', 129990, 'PENDIENTE', 'horcone');
 
 -- --------------------------------------------------------
 
@@ -91,7 +92,8 @@ CREATE TABLE `detalle_boleta` (
 
 INSERT INTO `detalle_boleta` (`id`, `boleta_id`, `producto_id`, `cantidad`, `precio_unitario`) VALUES
 (1, 1, 1, 1, 129990),
-(2, 2, 3, 1, 89990);
+(2, 2, 3, 1, 89990),
+(3, 3, 1, 1, 129990);
 
 -- --------------------------------------------------------
 
@@ -113,16 +115,16 @@ CREATE TABLE `productos` (
 --
 
 INSERT INTO `productos` (`id`, `nombre`, `categoria_id`, `precio`, `stock`, `imagen_url`) VALUES
-(1, 'Guitarra Acústica Folk Yamaha F310', 1, 129990, 7, 'https://http2.mlstatic.com/D_NQ_NP_2X_922300-MLC89594324038_082025-F-guitarra-acustica-tipo-folk-yamaha-f310.webp'),
-(2, 'Guitarra Acústica Dreadnought Fender CD-60S', 1, 189990, 5, 'https://images-na.ssl-images-amazon.com/images/I/7198WAkPuUL.jpg'),
+(1, 'Guitarra Acústica Folk Yamaha F310', 1, 129990, 49, 'https://http2.mlstatic.com/D_NQ_NP_2X_922300-MLC89594324038_082025-F-guitarra-acustica-tipo-folk-yamaha-f310.webp'),
+(2, 'Guitarra Acústica Dreadnought Fender CD-60S', 1, 189990, 15, 'https://images-na.ssl-images-amazon.com/images/I/7198WAkPuUL.jpg'),
 (3, 'Guitarra Acústica Clásica 4/4 Yamaha C40', 1, 89990, 10, 'https://http2.mlstatic.com/D_NQ_NP_2X_948126-MLU78686308731_082024-F.webp'),
 (4, 'Guitarra Electroacústica Takamine GN20CE', 1, 349990, 3, 'https://rdmusico.cl/cdn/shop/files/180934-1200-auto.webp?v=1755969817'),
 (5, 'Guitarra 3/4 Niños Yamaha JR1', 1, 79990, 6, 'https://r2.gear4music.com/media/71/713658/600/preview.jpg'),
 (6, 'Guitarra Eléctrica Stratocaster Squier Affinity Strat', 2, 249990, 5, 'https://audiomusicacl.vtexassets.com/arquivos/ids/191373-1200-auto?v=638525238272970000&width=1200&height=auto&aspect=true'),
-(7, 'Guitarra Eléctrica Les Paul Epiphone Les Paul Std', 2, 329990, 4, 'https://media.spdigital.cl/thumbnails/products/n54dmcp4_386c6323_thumbnail_512.png'),
+(7, 'Guitarra Eléctrica Les Paul Epiphone Les Paul Std', 2, 329990, 4, 'https://tmsmusic.co/cdn/shop/products/guitarra-electrica-epiphone-les-paul-standard-60s-eils6ebnh1-the-music-site.png?v=1696267423&width=800'),
 (8, 'Guitarra Eléctrica SG Epiphone SG Standard', 2, 319990, 3, 'https://cl-cenco-pim-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/3840x0/filters:quality(75)/prd-cl/product-medias/3908b463-ba9d-4c18-b688-144fa7c5408e/MK9D1X6DYX/MK9D1X6DYX-1/1712677098490-MK9D1X6DYX-1-0.jpg'),
 (9, 'Guitarra Eléctrica Telecaster Squier Classic Vibe 50s', 2, 399990, 2, 'https://audiomusicacl.vtexassets.com/arquivos/ids/208813-1200-auto?v=639088534130300000&width=1200&height=auto&aspect=true'),
-(10, 'Guitarra Eléctrica RG Ibanez GRG121DX', 2, 219990, 6, 'https://media.spdigital.cl/thumbnails/products/pa6nvdd7_4a9bf8a0_thumbnail_512.jpg'),
+(10, 'Guitarra Eléctrica RG Ibanez GRG121DX', 2, 219990, 6, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7ujrcoAtEoZdjt8_nNXtwdNywOVubndEyOr1nrrUYfPSzjAzweFn6gnE&s=10'),
 (11, 'Bajo Eléctrico 4 Cuerdas Ibanez GSR200', 3, 259990, 4, 'https://i5.walmartimages.cl/asr/e1169ad8-53f8-4997-8925-116a3bf4f534.3232330ff5fe3ef9d3837b3c1c115db8.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF'),
 (12, 'Bajo Eléctrico Jazz Bass Squier Affinity JB', 3, 289990, 3, 'https://lacasadelmusico.cl/wp-content/uploads/2022/10/1644360192_0918.jpg'),
 (13, 'Bajo Eléctrico 5 Cuerdas Yamaha TRBX305', 3, 389990, 2, 'https://cdnx.jumpseller.com/instruments/image/70527976/thumb/1440/1440?1765304502'),
@@ -143,9 +145,9 @@ INSERT INTO `productos` (`id`, `nombre`, `categoria_id`, `precio`, `stock`, `ima
 (28, 'Amplificador de Bajo 25W Fender Rumble 25', 6, 139990, 6, 'https://www.fender.cl/media/catalog/product/cache/1/image/265x265/9df78eab33525d08d6e5fb8d27136e95/a/b/ab051_2370200000v2.jpg'),
 (29, 'Amplificador a Tubos 15W Vox AC15C1', 6, 689990, 2, 'https://cdnx.jumpseller.com/instruments/image/73821460/thumb/1440/1440?1778188391'),
 (30, 'Amplificador de Guitarra 10W Marshall MG10 Gold', 6, 89999, 8, 'https://cdnx.jumpseller.com/instruments/image/43059949/thumb/1440/1391?1701560869'),
-(31, 'Micrófono Dinámico Vocal Shure SM58', 7, 119990, 12, 'https://promusic.cl/cdn/shop/files/SM58_3_a99a39d8-1752-410f-8dec-cf7e192ed935.jpg?v=1767620327&width=2000'),
+(31, 'Micrófono Dinámico Vocal Shure SM58', 7, 119990, 12, 'https://audiomusicacl.vtexassets.com/arquivos/ids/167704/microfono-para-instrumento-shure-sm57lc-1018370-1.jpg?v=637801428877000000'),
 (32, 'Micrófono de Condensador Audio-Technica AT2020', 7, 99990, 8, 'https://b2811249.assetcdn.net/2811249/wp-content/uploads/2020/10/AT1-400x400.jpg?lossy=1&strip=1&webp=1'),
-(33, 'Micrófono Dinámico de Instrumento Shure SM57', 7, 109990, 10, 'https://www.feedbackmusic.cl/wp-content/uploads/2025/09/SM57LC.png'),
+(33, 'Micrófono Dinámico de Instrumento Shure SM57', 7, 109990, 10, 'https://www.cromaonline.cl/cdn/shop/files/shure-sm57-angle-3.jpg?v=1791285787'),
 (34, 'Micrófono USB para Streaming HyperX SoloCast', 7, 49990, 15, 'https://media.falabella.com/falabellaCL/146040963_01/w=1200,h=1200,fit=pad'),
 (35, 'Micrófono de Condensador AKG P120', 7, 89990, 6, 'https://i5.walmartimages.cl/asr/b06fbb70-2b37-4c42-a8c1-4be2b0be3b55.e4115117fd8a963bb50b06b62e9c6a67.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF'),
 (36, 'Pedal Overdrive Boss SD-1 Super Overdrive', 8, 69990, 9, 'https://cl-cenco-pim-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/640x0/filters:quality(75)/prd-cl/product-medias/7735d94e-be1b-4eb9-8eaf-c543e9a9b488/MK7DE7ORY7/MK7DE7ORY7-1/1751470574243-MK7DE7ORY7-1-1.jpg'),
@@ -235,7 +237,7 @@ ALTER TABLE `usuarios`
 -- AUTO_INCREMENT de la tabla `boletas`
 --
 ALTER TABLE `boletas`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT de la tabla `categorias`
@@ -247,7 +249,7 @@ ALTER TABLE `categorias`
 -- AUTO_INCREMENT de la tabla `detalle_boleta`
 --
 ALTER TABLE `detalle_boleta`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT de la tabla `productos`
